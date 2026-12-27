@@ -1,14 +1,10 @@
-# Rich Wu's portfolio
+# rwu8671.github.io
 
-Four small worlds and one train. Each place opens its own page of interactive scenes.
+My personal site: a train ride through the places and work that shaped me. Plain HTML, CSS and canvas, with no build step.
 
-Plain HTML, CSS and JavaScript drawn on canvas, with no build step and no libraries.
-
-- `index.html` and `home.js`: the space map
-- `san-francisco`, `kigali`, `los-angeles`, `san-carlos`: one `.html` file for the words and one `.js` file for the scenes
-- `scene.js`: the shared drawing kit (shapes, light, characters, springs)
-- `site.js`: moving between places, the camera, and the GitHub project list
-- `style.css`: colors, type and layout
-- `resume.html` is the resume page, and `Rich-Wu-Resume.pdf` is the download
-
-Live at https://rwu8671.github.io
+- `index.html`, `home.js`: the space map
+- `work.js`: the ride down the front page (clouds, valley, workshop, lab, the bay)
+- `san-francisco`, `kigali`, `los-angeles`, `san-carlos`: one page and one script each
+- `scene.js`: the drawing kit every scene shares (light, shading, trees, people, layered worlds)
+- `site.js`: moving between places
+- `resume.html`, `Rich-Wu-Resume.pdf`: my resume

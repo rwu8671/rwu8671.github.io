@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Rich Wu portfolio</title>
-<meta name="claude:search" content="Personal portfolio website for Rich Wu, a computer engineering and computer science student at USC. An animated space map shows four tiny planets, San Francisco, Kigali, Los Angeles and San Carlos, with a train riding between them. Clicking a planet flies into its own page of interactive scenes. Links to resume, LinkedIn and GitHub.">
+<meta name="claude:search" content="Personal portfolio website for Rich Wu, a computer engineering and computer science student at USC. An animated space map shows four tiny planets, San Francisco, Kigali, Los Angeles and San Carlos, with a train riding between them. Clicking a planet flies into its own page of interactive scenes. Scrolling down rides the train through his work: a valley, a robot workshop, a lab and the bay at night. Links to resume, LinkedIn and GitHub.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Rich Wu studies computer engineering and computer science at USC. Ride a train between four small worlds and see what he did in each.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2321105a'/%3E%3Crect x='7' y='6' width='18' height='17' rx='5' fill='%23fff'/%3E%3Crect x='10' y='9' width='12' height='6' rx='2' fill='%23ff5a4a'/%3E%3Ccircle cx='12' cy='19' r='1.7' fill='%2321105a'/%3E%3Ccircle cx='20' cy='19' r='1.7' fill='%2321105a'/%3E%3Cpath d='M11 23l-3 4M21 23l3 4' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css?v=3"></head>
 <body class="home">
 <main>
 <div id="map">
@@ -13,20 +13,26 @@
   <header><h1>Rich Wu</h1>
     <p>I study computer engineering and computer science at USC. These are the places that shaped me. Pick one and I’ll take you there.</p>
     <nav class="links" aria-label="Profiles"><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/richwusf">LinkedIn</a><a href="https://github.com/rwu8671">GitHub</a><a href="mailto:rwu8671@gmail.com">Email</a></nav></header>
+  <a id="down" href="#work">See my work<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v13M3 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <a class="stop" href="san-francisco.html"><b>San Francisco</b><span>Where I grew up</span></a>
   <a class="stop" href="kigali.html"><b>Kigali</b><span>Youth Ambassador trip</span></a>
   <a class="stop" href="los-angeles.html"><b>Los Angeles</b><span>USC, robots and research</span></a>
   <a class="stop" href="san-carlos.html"><b>San Carlos</b><span>My summer at Caltrain</span></a>
 </div>
-<section class="wide"><h2>Your trip photos</h2>
-  <p class="soft">I’m new to videography, and I want to film documentary-style clips of the human condition. So every place here has a camera. Take a few photos and they’ll collect on this page.</p>
-  <div id="photos"><p class="empty">No photos yet. Visit a place and press “Take a photo.”</p></div></section>
-<section class="wide pair">
-  <div><h2>Say hello</h2><p>I’m looking for a summer 2027 internship.</p>
-    <div class="reach"><a href="mailto:rwu8671@gmail.com">rwu8671@gmail.com</a><a href="https://www.linkedin.com/in/richwusf">linkedin.com/in/richwusf</a><a href="resume.html">Read my resume</a></div></div>
-  <div><h2>Code</h2><p>My projects live on <a href="https://github.com/rwu8671">GitHub</a>.</p><ul id="repos" hidden></ul></div>
-</section>
-<div style="height:60px"></div>
+<div id="ride">
+<section class="leg fall" id="work"><canvas id="fall" role="img" aria-label="A train riding down from space through sunset clouds"></canvas>
+  <div class="tell"><h2>My work</h2><p>Hop on. I’ll take you down through the things I’ve built, tested and helped figure out.</p></div></section>
+<section class="leg"><canvas id="valley" role="img" aria-label="Rich films a train crossing a golden valley. A signal from a tower gets lost behind three tall trees. Tap the trees to trim them"></canvas>
+  <div class="tell ink"><p class="who">Caltrain, summer 2025</p><h2>The signal in the trees</h2><p>Riders kept losing Wi-Fi, so I rode the line 50+ times and measured 31 stations. I traced a key failure to trees blocking the signal.</p><p class="try">Tap the three trees to trim them.</p><a class="btn" data-fly href="san-carlos.html">See my summer at Caltrain</a></div></section>
+<section class="leg"><canvas id="shop" role="img" aria-label="An underground workshop where a one-eyed catapult robot throws darts and a small robot carries drinks"></canvas>
+  <div class="tell"><p class="who">MakersUSC, 2025</p><h2>Robots with a job</h2><p>Bulls-AI finds a dartboard with computer vision and throws. Hydro brings drinks down an airplane aisle, and I designed its control panel.</p><p class="try">Tap anywhere to throw a dart.</p><a class="btn" data-fly href="los-angeles.html">Meet both robots</a></div></section>
+<section class="leg"><canvas id="lab" role="img" aria-label="Rich at a microscope that projects two brain cells passing a signal"></canvas>
+  <div class="tell"><p class="who">USC research, 2025 to now</p><h2>Small things, up close</h2><p>In one lab I helped study how brain cells hold on to a memory. In another, I’m helping build a sensor that checks breast milk for alcohol, so new mothers can feed safely.</p><p class="try">Tap the cells to send a signal.</p><a class="btn" data-fly href="los-angeles.html">Go inside the labs</a></div></section>
+<section class="leg end" id="hello"><canvas id="last" role="img" aria-label="Night on the San Francisco bay. Rich waves beside a train with its doors open and one empty seat"></canvas>
+  <div class="tell"><h2>There’s a seat open</h2><p>I’m looking for a summer 2027 internship, somewhere technology meets people out in the real world. If that’s you, say hello.</p>
+    <div class="reach"><a href="mailto:rwu8671@gmail.com">rwu8671@gmail.com</a></div>
+    <div class="row"><a class="btn main" href="resume.html">Read my resume</a><a class="btn" href="https://www.linkedin.com/in/richwusf">LinkedIn</a><a class="btn" href="https://github.com/rwu8671">Code on GitHub</a></div></div></section>
+</div>
 </main>
-<script src="scene.js"></script><script src="site.js"></script><script src="home.js"></script>
+<script src="scene.js?v=3"></script><script src="site.js?v=3"></script><script src="home.js?v=3"></script><script src="work.js?v=3"></script>
 </body></html>
