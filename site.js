@@ -1,72 +1,56 @@
-// Your public GitHub projects are listed on the page automatically.
+/* Things every page shares: the stops, flying between them, the camera and your GitHub projects. */
 const GITHUB_USERNAME = 'rwu8671';
+const PLACES = [
+  { id: 'san-francisco', name: 'San Francisco', sky: '#8a2f7a' },
+  { id: 'kigali', name: 'Kigali', sky: '#0c6a57' },
+  { id: 'los-angeles', name: 'Los Angeles', sky: '#c2415f' },
+  { id: 'san-carlos', name: 'San Carlos', sky: '#14708a' },
+];
+const Site = (() => {
+  const here = document.body.dataset.place, calm = K.calm;
+  const wipe = document.createElement('div'); wipe.id = 'wipe'; document.body.append(wipe);
 
-{
-  const $ = id => document.getElementById(id), root = document.documentElement;
-  const ride = $('ride'), cv = $('scene'), hello = $('hello'), onboard = $('onboard'), ol = document.querySelector('#stops ol');
-  const secs = [...document.querySelectorAll('main > section')], links = [...ol.querySelectorAll('a')];
-  let s = 0, queued = false, lastBars = -1, lastStop = -1, vw = 0, vh = 0, small = 0, strip = 62, tops = [];
-
-  const unit = (w, h) => Math.min(h / 300, Math.max(w / 1000, .92));
-
-  function measure() {
-    vw = root.clientWidth; ride.style.height = ''; vh = ride.offsetHeight;
-    small = Math.min(370, Math.max(150, vh * .38)) + strip;
-    tops = secs.map(e => e.getBoundingClientRect().top + scrollY - small);
-    frame();
+  /* Fill the screen with the next place's color, then go there */
+  let going = false;
+  function fly(href, color, x = innerWidth / 2, y = innerHeight / 2) {
+    if (going) return; going = true;
+    try { sessionStorage.setItem('fly', color); } catch {}
+    if (calm) { location.href = href; return; }
+    wipe.style.background = color; wipe.style.setProperty('--x', x + 'px'); wipe.style.setProperty('--y', y + 'px'); wipe.className = 'close'; setTimeout(() => { location.href = href; }, 560);
   }
-  function frame() {
-    queued = false;
-    const y = scrollY, H = Math.max(small, vh - y), h = H - strip;
-    ride.style.height = H + 'px';
-    hello.style.opacity = Math.max(0, 1 - y / (vh * .26)); hello.style.visibility = y > vh * .26 ? 'hidden' : '';
-    onboard.classList.toggle('on', y > vh * .3);
+  try { const col = sessionStorage.getItem('fly'); if (col && !calm) { sessionStorage.removeItem('fly'); wipe.style.background = col; wipe.className = 'open'; } } catch {}
+  addEventListener('pageshow', e => { if (e.persisted) { going = false; wipe.className = ''; } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-fly]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); const p = PLACES.find(q => a.getAttribute('href') === q.id + '.html'); fly(a.href, p ? p.sky : '#21105a', e.clientX || undefined, e.clientY || undefined); });
 
-    // where are we on the line?
-    const end = root.scrollHeight - innerHeight; let i = 0;
-    while (i < 5 && y >= tops[i + 1] - 2) i++;
-    if (y < tops[0]) s = 0;
-    else if (i > 4) s = 5;
-    else s = i + Math.pow(clamp((y - tops[i]) / (Math.min(tops[i + 1], end) - tops[i])), 1.5);
-
-    const d = Math.min(devicePixelRatio || 1, 2), u = unit(vw, h);
-    cv.style.height = h + 'px'; cv.width = Math.round(vw * d); cv.height = Math.round(h * d);
-    const c = cv.getContext('2d'); c.setTransform(d * u, 0, 0, d * u, 0, 0); drawScene(c, vw / u, h / u, s);
-
-    ol.style.setProperty('--p', s / 5);
-    const stop = i; if (stop !== lastStop) { links.forEach((a, k) => k === stop ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); lastStop = stop; }
-    const bars = signalAt(s);
-    if (bars !== lastBars) { lastBars = bars; document.querySelectorAll('#wifi i').forEach((e, k) => e.classList.toggle('up', k < bars)); $('wifi').classList.toggle('low', bars < 3); $('wifitext').textContent = bars === 0 ? 'No signal' : bars < 3 ? 'Weak Wi-Fi' : 'Wi-Fi'; }
+  /* The line at the bottom of each place */
+  if (here) {
+    const i = PLACES.findIndex(p => p.id === here), nav = document.createElement('nav'); nav.id = 'rail'; nav.setAttribute('aria-label', 'Places');
+    nav.innerHTML = PLACES.map(p => `<a data-fly href="${p.id}.html"${p.id === here ? ' aria-current="page"' : ''}>${p.name}</a>`).join('');
+    document.body.append(nav);
+    const next = PLACES[i + 1], n = document.getElementById('nextstop');
+    if (n) n.innerHTML = next ? `<a data-fly href="${next.id}.html"><span>Next stop</span>${next.name}</a>` : '<a data-fly href="index.html"><span>End of the line</span>Back to the map</a>';
   }
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', ask, { passive: true });
-  new ResizeObserver(measure).observe(document.querySelector('main')); addEventListener('resize', measure);
-  document.fonts?.ready.then(measure); measure();
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  links.forEach((a, k) => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: tops[k] + 1, behavior: calm.matches ? 'auto' : 'smooth' }); }));
-
-  // the camera
-  let shots = 0;
-  $('shoot').addEventListener('click', () => {
-    const W = 480, H = 320, p = document.createElement('canvas'); p.width = W * 1.5; p.height = H * 1.5;
-    const c = p.getContext('2d'); c.scale(1.5, 1.5); drawScene(c, W, H, s);
-    const at = STOPS[Math.round(s)], away = Math.abs(s - Math.round(s)) > .2;
-    const f = document.createElement('figure'), t = document.createElement('figcaption');
-    t.textContent = (away ? 'Near ' : '') + at.name + ', ' + at.when; f.append(p, t);
-    if (!shots) $('film').textContent = '';
-    $('film').append(f); shots++; if ($('film').children.length > 12) $('film').firstChild.remove();
-    $('shoottext').textContent = shots === 1 ? '1 photo taken' : shots + ' photos taken';
-    const fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+  /* The camera: photos stay in this browser */
+  const load = () => { try { return JSON.parse(localStorage.getItem('trip-photos')) || []; } catch { return []; } };
+  const btn = document.getElementById('shoot');
+  btn?.addEventListener('click', () => {
+    const mid = innerHeight / 2, cv = [...document.querySelectorAll('canvas')].sort((a, b) => dist(a) - dist(b))[0]; function dist(el) { const r = el.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); }
+    const w = 480, h = 320, p = document.createElement('canvas'); p.width = w; p.height = h; const g = p.getContext('2d'); g.fillStyle = getComputedStyle(document.body).getPropertyValue('--deep') || '#21105a'; g.fillRect(0, 0, w, h);
+    const s = Math.max(w / cv.width, h / cv.height), W = cv.width * s, H = cv.height * s; g.drawImage(cv, (w - W) / 2, H > h * 1.4 ? h - H : (h - H) / 2, W, H);
+    const url = p.toDataURL('image/jpeg', .72), all = load(); all.push({ place: PLACES.find(q => q.id === here)?.name || 'On the way', url }); while (all.length > 8) all.shift();
+    try { localStorage.setItem('trip-photos', JSON.stringify(all)); } catch {}
+    const f = document.createElement('figure'); f.className = 'snap'; f.innerHTML = '<img alt=""><figcaption></figcaption>'; f.firstChild.src = url; f.lastChild.textContent = 'Saved to your trip photos'; document.body.append(f); setTimeout(() => f.remove(), calm ? 1800 : 2300);
+    photos();
   });
+  function photos() { const box = document.getElementById('photos'); if (!box) return; const all = load(); if (!all.length) return; box.textContent = ''; for (const q of all) { const f = document.createElement('figure'), i = document.createElement('img'), t = document.createElement('figcaption'); i.src = q.url; i.alt = 'Your photo of ' + q.place; t.textContent = q.place; f.append(i, t); box.append(f); } }
+  photos();
 
-  // GitHub
-  {
-    const me = GITHUB_USERNAME;
-    fetch('https://api.github.com/users/' + encodeURIComponent(me) + '/repos?sort=updated&per_page=30').then(r => r.ok ? r.json() : []).then(list => {
-      const show = list.filter(r => !r.fork && !r.archived).slice(0, 6); if (!show.length) return;
-      for (const r of show) { const li = document.createElement('li'), a = document.createElement('a'), sp = document.createElement('span'); a.href = r.html_url; a.textContent = r.name; sp.textContent = [r.description, r.language].filter(Boolean).join(' (') + (r.description && r.language ? ')' : ''); li.append(a, sp); $('repos').append(li); }
-      $('repos').hidden = false;
-    }).catch(() => {});
-  }
-}
+  /* Public GitHub projects, listed on the home page */
+  const list = document.getElementById('repos');
+  if (list) fetch('https://api.github.com/users/' + GITHUB_USERNAME + '/repos?sort=updated&per_page=30').then(r => r.ok ? r.json() : []).then(all => {
+    for (const r of all.filter(r => !r.fork && !r.archived).slice(0, 6)) { const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'); a.href = r.html_url; a.textContent = r.name; s.textContent = r.description || r.language || ''; li.append(a, s); list.append(li); }
+    list.hidden = !list.children.length;
+  }).catch(() => {});
+  return { fly };
+})();

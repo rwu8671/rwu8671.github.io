@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Los Angeles, Rich Wu</title>
+<meta name="claude:search" content="Interactive page about USC, robots and research in Rich Wu’s portfolio. Drag the sun to change day into night, move a dartboard for a self-aiming catapult, send a robot down an airplane aisle, strengthen a memory between two neurons and run an electrode scan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rich Wu’s robots, research and studies at USC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2321105a'/%3E%3Crect x='7' y='6' width='18' height='17' rx='5' fill='%23fff'/%3E%3Crect x='10' y='9' width='12' height='6' rx='2' fill='%23ff5a4a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head>
+<body class="place" data-place="los-angeles" style="--sky2:#ff8a5c;--deep:#2b0f4e;--mid:#8a2a62;--acc:#ffb04a;--accink:#3a1608">
+<div class="top"><a data-fly href="index.html">Map</a><button id="shoot" type="button"><svg width="21" height="17" viewBox="0 0 22 18" aria-hidden="true"><path d="M7 0h8l2 3h2a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2z" fill="currentColor"/><circle cx="11" cy="10" r="4.6" fill="#fff"/></svg>Take a photo</button></div>
+<main>
+<section class="hero"><canvas id="basin" role="img" aria-label="Los Angeles with palms, towers, a hilltop observatory and a freeway. Moving the sun changes the time of day"></canvas>
+  <header><h1>Los Angeles</h1><p>Where I build robots and work in labs. Drag the sun across the sky.</p></header>
+  <div class="row"><label class="slide">Time of day<input type="range" id="sun" min="0" max="100" value="46"></label></div></section>
+<section class="wide"><p>I study computer engineering and computer science at the University of Southern California, and I expect to graduate in 2029. I made the Dean’s List in my first semester, was a USC Asian Pacific Alumni Association Scholar in 2025, and spent a year in the Goldman Sachs Engineering Possibilities Summit.</p></section>
+<section class="bit"><div><h2>Bulls-AI</h2><p class="who">MakersUSC, team of five, spring 2025</p>
+  <p>We built a robotic catapult that uses computer vision to land darts on a dartboard. Our early darts were bottom-heavy, so it took three or four prototypes to get the balance right. I carried what we learned in testing between the mechanical team and our project manager.</p>
+  <p class="say" id="dartsay" aria-live="polite">Drag the board anywhere. It’ll find it.</p>
+  <div class="row"><button class="btn main" id="throw" type="button">Throw a dart</button><button class="btn" id="hop" type="button">Move the board</button></div></div>
+  <canvas id="darts" role="img" aria-label="A one-eyed catapult robot tracking a dartboard you can drag"></canvas></section>
+<section class="bit flip"><div><h2>Hydro</h2><p class="who">MakersUSC, in-flight delivery robot, fall 2025</p>
+  <p>Hydro helps flight attendants bring items to passengers. I designed and prototyped its control panel in HTML and Python, keeping it to the few controls a busy crew member would need.</p>
+  <p class="say" id="hydrosay" aria-live="polite">Someone’s thirsty. Press their seat.</p>
+  <div class="row" id="seats"></div><p class="fine">A playful version of the idea, not the panel I built.</p></div>
+  <canvas id="cabin" role="img" aria-label="A small round robot carrying drinks down an airplane aisle"></canvas></section>
+<section class="bit"><div><h2>How a memory gets made</h2><p class="who">Research Fellow, Arnold Lab, USC, spring 2025</p>
+  <p>I supported research on how the connections between brain cells change as memories form, work that could one day help with harmful memories tied to PTSD. I prepared more than 20 growth media and sectioned brain tissue for the lab’s researchers.</p>
+  <p class="say" id="memsay" aria-live="polite">Send a few signals and watch the connection.</p>
+  <div class="row"><button class="btn main" id="signal" type="button">Send a signal</button></div></div>
+  <canvas id="neurons" role="img" aria-label="Two brain cells with faces. Their connection thickens each time a signal passes"></canvas></section>
+<section class="bit flip"><div><h2>A sensor for new mothers</h2><p class="who">Undergraduate Research Assistant, MAD Lab, USC Biomedical Engineering, fall 2026 to now</p>
+  <p>I’m helping develop a wearable sensor that detects alcohol in breast milk, so nursing mothers can make safe feeding decisions. I prepare the electrodes and test them by sweeping a voltage up and back while reading the current that answers.</p>
+  <label class="slide">Sweep the voltage: <output id="vout" for="volt">0%</output><input type="range" id="volt" min="0" max="100" value="0"></label>
+  <div class="row"><button class="btn main" id="sweep" type="button">Run a full scan</button></div><p class="fine">The typical shape of a scan, not lab data.</p></div>
+  <canvas id="scan" role="img" aria-label="An electrode drawing a duck-shaped curve as its voltage goes up and back"></canvas></section>
+<section class="bit"><div><h2>A shorter line at the hotel</h2><p class="who">Disney Case Competition, team of three, fall 2025</p>
+  <p>We redesigned a hotel lobby so guests spend less time waiting. I pushed for a hybrid: three kiosks plus one person at the desk. It can check in about 105 guests an hour, and the busiest hour brings 85.</p>
+  <p>I also joined a team of seven for the Johnson &amp; Johnson case competition. We compared three breast cancer drug companies and recommended buying the late-stage one, with a projected $1.73B net present value in our model.</p>
+  <div class="row"><button class="btn" id="rush" type="button">Send in a crowd</button></div></div>
+  <canvas id="lobby" role="img" aria-label="Guests checking in at three smiling kiosks and one front desk"></canvas></section>
+<div id="nextstop"></div>
+</main>
+<script src="scene.js"></script><script src="site.js"></script><script src="los-angeles.js"></script>
+</body></html>
